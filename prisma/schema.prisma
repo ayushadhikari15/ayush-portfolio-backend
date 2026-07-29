@@ -1,0 +1,83 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            Int      @id @default(autoincrement())
+  name          String
+  email         String   @unique
+  password_hash String
+  role          String   @default("admin")
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+}
+
+model Profile {
+  id           Int      @id @default(autoincrement())
+  name         String
+  title        String?
+  bio          String   @db.Text
+  about        String?  @db.Text
+  image_url    String?
+  resume_url   String?
+  github_url   String?
+  linkedin_url String?
+  email        String?
+  updated_at   DateTime @updatedAt
+}
+
+model Skill {
+  id          Int      @id @default(autoincrement())
+  name        String
+  category    String
+  proficiency String
+}
+
+model Project {
+  id           Int      @id @default(autoincrement())
+  title        String
+  description  String   @db.Text
+  category     String
+  technologies Json
+  github_url   String?
+  live_url     String?
+  image_url    String?
+  features     Json?
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+}
+
+model Education {
+  id          Int      @id @default(autoincrement())
+  institution String
+  degree      String
+  start_date  String
+  end_date    String?
+  description String?  @db.Text
+  created_at  DateTime @default(now())
+}
+
+model Experience {
+  id          Int      @id @default(autoincrement())
+  company     String
+  role        String
+  start_date  String
+  end_date    String?
+  description String?  @db.Text
+  created_at  DateTime @default(now())
+}
+
+model Message {
+  id          Int      @id @default(autoincrement())
+  sender_name String
+  email       String
+  subject     String
+  message     String   @db.Text
+  status      String   @default("unread")
+  created_at  DateTime @default(now())
+}
