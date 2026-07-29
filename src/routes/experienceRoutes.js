@@ -1,18 +1,13 @@
 const express = require('express');
-const { getExperience, createExperience } = require('../controllers/experienceController');
+const { getExperience, createExperience, updateExperience, deleteExperience } = require('../controllers/experienceController');
 const { protect } = require('../middleware/authMiddleware');
 
 const router = express.Router();
 
 router.get('/', getExperience);
 router.post('/', protect, createExperience);
-
-
-// Kisi specific ID wale data ko update (Edit) karne ke liye
-router.put('/:id', protect, updateControllerFunction);
-
-// Kisi specific ID wale data ko delete karne ke liye
-router.delete('/:id', protect, deleteControllerFunction);
-
+router.put('/:id', protect, updateExperience);
+router.patch('/:id', protect, updateExperience);
+router.delete('/:id', protect, deleteExperience);
 
 module.exports = router;
