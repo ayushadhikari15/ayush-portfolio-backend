@@ -15,7 +15,11 @@ const experienceRoutes = require('./routes/experienceRoutes');
 const profileRoutes = require('./routes/profileRoutes');
 
 // 2. App yahan initialize ho raha hai
-const app = express(); 
+const app = express();
+
+
+app.set('trust proxy', 1);
+
 
 // 3. Middlewares for Security and Logging
 app.use(helmet());
